@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import jakarta.validation.Valid;
+import jp.co.metateam.library.model.AccountDto;
 import jp.co.metateam.library.model.BookMst;
 import jp.co.metateam.library.model.BookMstDto;
 import jp.co.metateam.library.service.BookMstService;
@@ -50,5 +51,18 @@ public class BookController {
 
         return "book/add";
     }
-    
 }
+@PostMapping("/book/add")
+public String add(@Valid @ModelAttribute AccountDto accountDto, BindingResult result, RedirectAttributes ra) {
+        try {
+            boolean errFlg = false;
+            
+
+
+
+
+
+
+
+            Account isbnExist = this.accountService.selectByIsbn(accountDto.getIsbn());
+            
