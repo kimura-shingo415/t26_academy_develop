@@ -42,6 +42,20 @@ public class BookMstService {
 
         return bookMstDtoList;
     }
+
+    @Transactional
+public void insert(BookMstDto dto) {
+
+    BookMst book = new BookMst();
+//DB保存用のEntityを作る
+    book.setTitle(dto.getTitle());
+    book.setIsbn(dto.getIsbn());
+//dto.getTitle() getIsbnで画面入力値を取得
+
+    bookMstRepository.save(book);
+    //DBにINSERTする
+}
+
     
 }
 
